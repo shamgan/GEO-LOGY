@@ -43,7 +43,8 @@ h3 { font-size: 1.2rem; margin: 1.3em 0 .4em; }
 .facts dt { font-size: .75rem; color: var(--teal-l); } .facts dd { margin: 0; font-weight: 700; }
 #enter-form { display: grid; gap: 10px; text-align: right; }
 #enter-form label { font-weight: 700; }
-#enter-form input { font: inherit; padding: .75em 1em; border-radius: 12px; border: 2px solid rgba(131,216,208,.4); background: rgba(255,255,255,.95); color: var(--ink); }
+#enter-form input { font: inherit; padding: .75em 1em; border-radius: 12px; border: 2px solid rgba(131,216,208,.4); background: rgba(255,255,255,.95); color: #0b1f28; -webkit-text-fill-color: #0b1f28; caret-color: #0b1f28; }
+#enter-form input::placeholder { color: #5b6b72; -webkit-text-fill-color: #5b6b72; opacity: 1; }
 #enter-form .ghost { color: var(--chalk); border-color: rgba(255,255,255,.2); justify-self: center; }
 .credit { font-size: .85rem; color: inherit; opacity: .8; margin-top: 22px; }
 

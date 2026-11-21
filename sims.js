@@ -394,7 +394,7 @@ function tsunami(host) {
       : t < 0.12 ? 'רעידה מטלטלת את קרקעית האוקיינוס ומזיזה את המים שמעליה.'
       : t < 0.55 ? 'בים העמוק הגל נמוך ומהיר.'
       : t < 0.72 ? 'לפני שהגל מגיע, המים נסוגים מהחוף.'
-      : 'במים רדודים הגל מאט ומתגבה, ומציף את החוף.',
+      : 'במים רדודים הגל מאט, נעשה גבוה יותר ומציף את החוף.',
     render(ctx, st) {
       const t = st.t, tex = st.tex, R = st.real;
       const lift = 40 * ease(clamp(t / 0.06, 0, 1));
@@ -449,7 +449,7 @@ function tsunami(host) {
       if (t > 0.001 && t < 0.15) { label(ctx, 'רעידת אדמה מזיזה את הקרקעית', 990, 160, { size: 19 }); ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; for (const x of [960, 1020]) { ctx.beginPath(); ctx.moveTo(x, floor(x, lift) - 10); ctx.lineTo(x, floor(x, lift) - 70); ctx.stroke(); } ctx.restore(); }
       if (t > 0.12 && t < 0.55) { arrow(ctx, p - 20, sea - amp - 40, Math.PI, 120); label(ctx, 'ים עמוק: גל נמוך ומהיר', p, sea - amp - 90, { size: 19 }); }
       if (shore > shoreX + 25 && t < 0.8) label(ctx, 'המים נסוגים מהחוף', (shoreX + shore) / 2 + 30, sea - 110, { size: 20, bg: 'rgba(170,20,20,.88)' });
-      if (t >= 0.7) label(ctx, 'מים רדודים: הגל מאט ומתגבה', Math.max(330, p + 60), Math.max(50, sea - amp - 50), { size: 19 });
+      if (t >= 0.7) label(ctx, 'מים רדודים: הגל מאט ונעשה גבוה יותר', Math.max(330, p + 60), Math.max(50, sea - amp - 50), { size: 19 });
       if (flood > 0.3) label(ctx, 'הצפת החוף', 120, 120, { size: 20, bg: 'rgba(170,20,20,.88)' });
       vignette(ctx);
     }
