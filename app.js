@@ -3,7 +3,10 @@ import { mountSim, SIM_NAMES } from './sims.js';
 import { Tracker, uid } from './tracking.js';
 import { TRACKING } from './config.js';
 
-const CONFIG = { key: 'hive-geology-u1-v1', regKey: 'hive-geology-u1-registration', teacherCode: '74646', practiceWeight: 0.3, examWeight: 0.7, release: '1.1.0' };
+const CONFIG = { key: 'hive-geology-u1-v1', regKey: 'hive-geology-u1-registration', teacherHash: '1h9nlc61k4a292', practiceWeight: 0.3, examWeight: 0.7, release: '1.1.0' };
+// קוד המורה נשמר כטביעה (hash) ולא כטקסט גלוי
+function teacherHash(v){let h1=0x9e3779b9,h2=0x41c6ce57;const s='hive-geo-t1:'+v;for(let r=0;r<40000;r++){for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);}return (h2>>>0).toString(36)+(h1>>>0).toString(36);}
+const isTeacherCode = v => /^\d{4,8}$/.test(v) && teacherHash(v) === CONFIG.teacherHash;
 const tracker = new Tracker(TRACKING);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -316,13 +319,13 @@ function welcome() {
     <p class="credit">היחידה פותחה ע"י: ${esc(UNIT.developer)}<br>נבנה על ידי נדב שמגר בעזרת בינה מלאכותית</p>
    </div>`;
   const inp = $('#name'), btn = $('#enter');
-  const valid = () => { const v = inp.value.trim(); return v === CONFIG.teacherCode || (v.length >= 2 && /\p{L}/u.test(v)); };
-  const upd = () => { btn.disabled = !valid(); if (inp.value.trim() === CONFIG.teacherCode) btn.textContent = 'כניסה במצב מורה ←'; };
+  const valid = () => { const v = inp.value.trim(); return isTeacherCode(v) || (v.length >= 2 && /\p{L}/u.test(v)); };
+  const upd = () => { btn.disabled = !valid(); if (isTeacherCode(inp.value.trim())) btn.textContent = 'כניסה במצב מורה ←'; };
   // רישום השם כבר בזמן ההקלדה (כמו בלומדות הקודמות), לפני הלחיצה על כניסה
   let regTimer = null;
   const register = () => {
     const v = inp.value.trim().replace(/\s+/g, ' ');
-    if (!valid() || v === CONFIG.teacherCode || (saved && !saved.teacher && saved.name === v)) return null;
+    if (!valid() || isTeacherCode(v) || (saved && !saved.teacher && saved.name === v)) return null;
     let reg = null; try { reg = JSON.parse(localStorage.getItem(CONFIG.regKey) || 'null'); } catch {}
     if (!reg) { reg = newSession(v); tracker.enqueue(reg, 'registration'); }
     else if (reg.name !== v) { reg.name = v; tracker.enqueue(reg, 'name_update'); }
@@ -333,7 +336,7 @@ function welcome() {
   $('#enter-form').onsubmit = e => {
     e.preventDefault(); if (!valid()) return;
     const v = inp.value.trim().replace(/\s+/g, ' ');
-    if (v === CONFIG.teacherCode) { session = newSession('מורה', true); session.screen = 2; session.max = screens.length - 1; }
+    if (isTeacherCode(v)) { session = newSession('מורה', true); session.screen = 2; session.max = screens.length - 1; }
     else if (saved && !saved.teacher && saved.name === v) { session = saved; }
     else if (saved && !saved.teacher && saved.max > 2 && !confirm(`נמצאה התקדמות שמורה על שם "${saved.name}". להתחיל מחדש בשם "${v}"? ההתקדמות הקודמת תימחק.`)) return;
     else { clearTimeout(regTimer); session = register() || newSession(v); session.name = v; session.screen = 1; session.max = 1; }
